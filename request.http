@@ -1,0 +1,8 @@
+### Repair Playwright Test
+
+POST http://localhost:3000/repair-test
+Content-Type: application/json
+
+{
+  "testContent": "import { test, expect } from '@playwright/test';\n\ntest.describe('SauceDemo Login', () => {\n  test('should login successfully', async ({ page }) => {\n    await page.goto('https://www.saucedemo.com/');\n\n    await page.locator('[data-test=\"usernameFail\"]').fill('standard_user');\n    await page.locator('[data-test=\"password\"]').fill('secret_sauce');\n\n    await page.locator('[data-test=\"login-buttonn\"]').click();\n\n    await expect(page).toHaveURL(/inventory.html/);\n    await expect(page.locator('.title')).toHaveText('Products');\n  });\n});"
+}
